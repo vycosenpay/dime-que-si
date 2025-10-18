@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>San Valentín Interactivo 💖</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", Arial, sans-serif;
+      overflow-x: hidden;
+      overflow-y: auto;
+      min-height: 100vh;
+      position: relative;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background: linear-gradient(135deg, #ff9eb8, #ffb6c1, #ffc0cb, #ffdde1);
+      background-size: 400% 400%;
+      animation: fondoAnimado 12s ease infinite;
+    }
+
+    @keyframes fondoAnimado {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Fondo principal */
+    .fondo {
+      width: 100%;
+      min-height: 100vh;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Corazones flotantes */
+    .corazon {
+      position: absolute;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 20px;
+      animation: flotar 10s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes flotar {
+      0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+      }
+      25% { opacity: 1; }
+      100% {
+        transform: translateY(-10vh) scale(1.3);
+        opacity: 0;
+      }
+    }
+
+    /* Título adaptable y multilinea */
+    h1 {
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.7),
+                   0 0 25px rgba(255, 105, 180, 0.6);
+      font-size: clamp(1.2rem, 4vw, 2rem);
+      line-height: 1.5;
+      word-wrap: break-word;
+      white-space: normal;
+      overflow-wrap: break-word;
+      max-width: 95%;
+      margin: 0 auto;
+      display: block;
+      text-align: center;
+      z-index: 2;
+    }
+
+    img {
+      display: block;
+      margin: 25px auto;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(255, 182, 193, 0.5);
+      max-width: 90%;
+      height: auto;
+      transition: transform 0.4s ease;
+      z-index: 2;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+    }
+
+    .button-container {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      z-index: 3;
+    }
+
+    /* Botones románticos */
+    #yesBtn {
+      background-color: #10b981;
+      transition: all 0.2s ease;
+      position: fixed;
+      z-index: 1000;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+      font-size: clamp(1rem, 4vw, 1.4rem);
+      padding: 12px 20px;
+    }
+
+    #yesBtn:hover {
+      background-color: #059669;
+      transform: scale(1.08);
+      opacity: 0.9;
+    }
+
+    #noBtn {
+      background-color: #ef4444;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+      font-size: clamp(1rem, 4vw, 1.4rem);
+      padding: 12px 20px;
+    }
+
+    #noBtn:hover {
+      background-color: #dc2626;
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    #yesBtn:disabled, #noBtn:disabled {
+      background-color: #9ca3af;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    @media (max-width: 640px) {
+      .button-container {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      img {
+        width: 90%;
+      }
+
+      h1 {
+        font-size: 1.2rem;
+        padding: 0 10px;
+      }
+
+      #yesBtn, #noBtn {
+        padding: 10px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="fondo">
+    <div class="p-4 max-w-md w-full relative z-10 text-center">
+      <h1 class="font-bold mb-5" id="title">
+        Amorcito 💞 ¿jugamos un jueguito hoy? 👀🎮 Quiero pasar un ratito contigo, escucharte reír y verte feliz, porque tú eres mi partida favorita 💖✨
+      </h1>
+
+      <img id="mainImage" src="https://i.pinimg.com/originals/db/aa/c1/dbaac13f6278b91a15e480752b8a7242.gif" alt="San Valentín" />
+
+      <div class="button-container mt-6">
+        <button id="yesBtn" class="text-white font-bold rounded-md">❤️ Sí ❤️</button>
+        <button id="noBtn" class="text-white font-bold rounded-md">No</button>
+      </div>
+    </div>
+
+    <!-- Reproductor de música automático -->
+    <audio id="musica" src="musica.mp3" autoplay loop></audio>
+
+    <!-- corazones animados -->
+    <script>
+      const fondo = document.querySelector(".fondo");
+      for (let i = 0; i < 20; i++) {
+        const corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML = "💖";
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.animationDuration = 7 + Math.random() * 5 + "s";
+        corazon.style.fontSize = 16 + Math.random() * 22 + "px";
+        fondo.appendChild(corazon);
+      }
+
+      // Reproducir música en móviles al tocar pantalla si está bloqueada
+      const musica = document.getElementById("musica");
+      document.addEventListener("click", () => {
+        if (musica.paused) musica.play().catch(() => {});
+      });
+      document.addEventListener("touchstart", () => {
+        if (musica.paused) musica.play().catch(() => {});
+      });
+    </script>
+
+    <script>
+      // Configuración principal
+      const imagenes = [
+        "gif1.gif","gif2.gif","gif3.gif","gif4.gif","gif5.gif","gif6.gif","gif7.gif","gif8.gif","gif9.gif","gif10.gif",
+        "gif11.gif","gif12.gif","gif13.gif","gif14.gif","gif15.gif","gif16.gif","gif17.gif","gif18.gif","gif19.gif","gif20.gif",
+        "gif21.gif","gif22.gif","gif23.gif","gif24.gif","gif25.gif","gif26.gif","gif27.gif","gif28.gif","gif29.gif","gif30.gif",
+        "gif31.gif","gif32.gif","gif33.gif","gif34.gif","gif35.gif","gif36.gif","gif37.gif","gif38.gif","gif39.gif","gif40.gif"
+      ];
+
+      const textosTitulo = [
+      "Jajaja parece que el ‘Sí’ se puso tímido, como yo cuando te miro 💕", // Título 1
+      "El botón ‘Sí’ se escapó porque sabe que tu sonrisa lo derrite 😍", // Título 2
+      "Parece que el botón te está haciendo travesuras, mi pequeña 💕.", // Título 3
+      "Mi capulinita hermosa, el ‘Sí’ se escapó, pero yo sé que tu corazoncito ya lo dijo 🥰.", // Título 4
+      "Hasta el HTML sabe que te da penita decirme que sí 😳💘", // Título 5
+      "Chinitaaa, ¿ves? El ‘Sí’ también se sonrojó contigo 😍", // Título 6
+      "Awww mi peque, parece que el botón está jugando a las escondidas contigo 💕🎮", // Título 7
+      "Mi amorcito, el ‘Sí’ no huye, solo te está coqueteando 😝💞", // Título 8
+      "Capulinita linda, el botón corre pero mi amor no 😌💗", // Título 9
+      "El ‘Sí’ se escondió, dice que le da vergüencita tanto cariño 🥺💋", // Título 10
+      "Aquí iba a haber una imagen de mi sexy mia  💕✨, pero me dio penita 😝💞", // Título 11
+      "Mi capulinita, el botón está jugando contigo igual que tú juegas con mi corazón 😜💓", // Título 12
+      "Parece que el ‘Sí’ también se enamoró y no sabe cómo actuar contigo 😳💕", // Título 13
+      "Mi pequeña traviesa, ¡ese ‘Sí’ corre más rápido que tus respuestas cuando te hago sonrojar 😏💘!", // Título 14
+      "Ayyy chinita, el ‘Sí’ está jugando a hacerse el difícil como tú a veces 😝💞.", // Título 15
+      "Mi capulinita, si atrapas el ‘Sí’, ganas un besito virtual 😚🎮.", // Título 16
+      "Ese ‘Sí’ tiene miedo de que te enamores más si lo presionas 😏💕", // Título 17
+      "Hasta el botón sabe que tú no puedes resistirte a tu peque gamer 😎💗.", // Título 18
+      "Capulinita, el botón está huyendo porque quiere que me ruegues tantito 😜💞.", // Título 19
+      "ya mejor precione el no mi amor 💕✨", // Título 20
+      "💕amorcito confie en mi💕", // Título 21
+      "jajaj tramposa 🤧💕", // Título 22
+      "mira amor pollito con papas 🐣🥔", // Título 23
+      "Bien ahora la seccion de poemas mi amor...", // Título 24
+      "Al final del día, mi momento más feliz es cuando duermo, porque puedo soñar contigo… así puedo tocarte, besarte y abrazarte. Si supieras cuántas veces me he dormido sobre tu pecho en mis sueños, entenderías cuánto te amo capulinita. 🌙💖", // Título 25
+      "💫💭 Y ojalá seas tú, mi último intento, mi 💖 PERSONA FAVORITA, el 🏡 hogar de mis miedos y mi 🌹 más bonita casualidad; ojalá te quedes 🤍 para construir y llenar el alma de 🌷 ternura, y para siempre, porque a tu lado me encantaría una vida 🌙💫", // Título 26
+      "Y si alguien me preguntara qué es lo que más me gusta de ti 😌💖, simplemente sonreiría 😊, agacharía la cabeza 🙈 y no diría nada… porque no quiero que también se enamoren de ti 💕, especialmente ese malvado 🥺💋 que quiere robarte los besos 😘 que yo tanto deseo 🌹✨💞.", // Título 27
+      "💫 Y cuando imagino tu SONRISA, lo supe 😍✨ Esa era la sonrisa que quería ver siempre 💖 al despertar 🌅 durante el resto de mi vida 💞🥹💐 vamos litzy digame que ‘Sí’💖", // Título 28
+      "Ya sabía que mi chinita no iba a poder atraparlo 😝💋.", // Título 29
+      "¿Ves? El botón solo quería verte reír, capulinita 💞", // Título 30
+      "Espérate, mi amor 😘💖, ya no presiones el sí 😅✨, se me están acabando los stickers", // Título 31
+      "¡¡¡Amor!!! 💕 Deja de presionar el sí 😳, es en serio 😌💌", // Título 32
+      "Jajajaj, capulinita malvada 😝💖", // Título 33
+      "Esta es la última 😏💫", // Título 34
+      "O no, ¿quién sabe? 🤔💭", // Título 35
+      "Algún día 🥰🌸", // Título 36
+      "Por cierto, el otro día me tomé una Coca 🥤 con nombre de Litzy 😍 y estaba muy dulce 😋💖", // Título 37
+      "Amorcito 💘, deja de presionar el sí 😅, se me están acabando los stiker 😭✨ y tendré que poner fotos mías 📸😉", // Título 38
+      "Lo siento, capulinita 😔💗, el final está en construcción 🚧🛠 y no puedes avanzar desde aquí 🫣💌", // Título 39
+      "¡¡¡Yupiiiiii!!! 🎉💖 Llegaste al final 😎🥳 jajajaja, ahora dime en el chat, mi amorcito, ¿a qué quieres que juguemos hoy tú y yo? 👀🎮💞"  // Título 40
+    ];
+
+
+      const textosBoton = new Array(40).fill("❤️ si ❤️");
+      let contador = 0;
+      let noClickeado = false;
+
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const title = document.getElementById("title");
+      const mainImage = document.getElementById("mainImage");
+
+      function moverBotonSi() {
+        const windowWidth = window.innerWidth;
+        const windowHeight = window.innerHeight;
+        const btnWidth = yesBtn.offsetWidth;
+        const btnHeight = yesBtn.offsetHeight;
+        const maxX = windowWidth - btnWidth - 20;
+        const maxY = windowHeight - btnHeight - 20;
+        const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+        const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+        yesBtn.style.left = randomX + "px";
+        yesBtn.style.top = randomY + "px";
+      }
+
+      yesBtn.addEventListener("mouseenter", () => {
+        if (contador < 40 && !noClickeado) moverBotonSi();
+      });
+
+      yesBtn.addEventListener("click", () => {
+        if (contador < 40 && !noClickeado) {
+          mainImage.src = imagenes[contador];
+          title.innerText = textosTitulo[contador];
+          yesBtn.innerText = textosBoton[contador];
+          contador++;
+          if (contador < 40) moverBotonSi();
+          else {
+            yesBtn.style.position = "relative";
+            yesBtn.style.left = "0";
+            yesBtn.style.top = "0";
+          }
+          // desplazarse al inicio para ver el texto completo
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      noBtn.addEventListener("click", () => {
+        if (!noClickeado) {
+          noClickeado = true;
+          mainImage.src = "gif41.gif";
+          title.innerText = "🥺🥺🥺";
+          yesBtn.disabled = true;
+          noBtn.disabled = true;
+          yesBtn.style.opacity = "0.6";
+          noBtn.style.opacity = "0.6";
+          yesBtn.style.position = "relative";
+          yesBtn.style.left = "0";
+          yesBtn.style.top = "0";
+          noBtn.innerText = "🥺🥺🥺";
+        }
+      });
+
+      window.addEventListener("load", moverBotonSi);
+    </script>
+  </div>
+</body>
+</html>
